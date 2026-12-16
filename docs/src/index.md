@@ -2,8 +2,8 @@
 EditURL = "../src-literate/index.jl"
 ```
 
-[![](https://mybinder.org/badge_logo.svg)](<unknown>/notebooks/index.ipynb)
-[![](https://img.shields.io/badge/show-nbviewer-579ACA.svg)](<unknown>/notebooks/index.ipynb)
+[![](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/agustinyabo/PWLdynamics.jl/gh-pages?urlpath=%2Fdoc%2Ftree%2Fdev/notebooks/index.ipynb)
+[![](https://img.shields.io/badge/show-nbviewer-579ACA.svg)](https://nbviewer.org/github/agustinyabo/PWLdynamics.jl/blob/gh-pages/dev/notebooks/index.ipynb)
 
 # PWL models of gene regulatory networks
 
@@ -38,7 +38,7 @@ The latter can be tackled through a regularization scheme to be detailed in next
 
 ## Regularization strategies
 
-Two regularization strategies are compared: through Hill functions, and through exponential functions, both depending on a parameter $k \in \mathbb{N}$. Each case is detailed in the following table.
+Two regularization strategies are compared: through Hill functions, and through exponential functions, both depending on a parameter $k \in \mathbf{N}$. Each case is detailed in the following table.
 
 | Function | Hill | Exponential |
 | :-------------: | :-------------: | :-------------: |
@@ -76,59 +76,75 @@ plot(u, [y1, y2, y3]; label=["|u-1|" "Hill" "Exponential"], xlabel="u")
 ```@setup main
 using Pkg
 using InteractiveUtils
-using Markdown
-
-# Download links for the benchmark environment
-function _downloads_toml(DIR)
-    link_manifest = joinpath("assets", DIR, "Manifest.toml")
-    link_project = joinpath("assets", DIR, "Project.toml")
-    return Markdown.parse("""
-    You can download the exact environment used to build this documentation:
-    - 📦 [Project.toml]($link_project) - Package dependencies
-    - 📋 [Manifest.toml]($link_manifest) - Complete dependency tree with versions
-    """)
-end
 ```
+
+````@example index
+#md
+````
 
 ```@example main
-_downloads_toml(".") # hide
+using Markdown # hide
+Markdown.parse(join([ # hide
+    "| Download | Contents |", # hide
+    "| :--- | :--- |", # hide
+    "| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |", # hide
+    "| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |", # hide
+], "\n")) # hide
 ```
 
-```@raw html
-<details style="margin-bottom: 0.5em; margin-top: 1em;"><summary>ℹ️ Version info</summary>
-```
+````@example index
+#md
+````
+
+::: details Environment used to build this documentation
+
+````@example index
+#md
+````
+
+**Julia version and operating system**
+
+````@example index
+#md
+````
 
 ```@example main
 versioninfo() # hide
 ```
 
-```@raw html
-</details>
-```
+````@example index
+#md
+````
 
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📦 Package status</summary>
-```
+**Direct dependencies**
+
+````@example index
+#md
+````
 
 ```@example main
 Pkg.status() # hide
 ```
 
-```@raw html
-</details>
-```
+````@example index
+#md
+````
 
-```@raw html
-<details style="margin-bottom: 0.5em;"><summary>📚 Complete manifest</summary>
-```
+**Full dependency tree**
+
+````@example index
+#md
+````
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide
 ```
 
-```@raw html
-</details>
-```
+````@example index
+#md
+````
+
+:::
 
 ---
 
