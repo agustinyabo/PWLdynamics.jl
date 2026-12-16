@@ -34,7 +34,7 @@
 
 # ## Regularization strategies
 
-# Two regularization strategies are compared: through Hill functions, and through exponential functions, both depending on a parameter $k \in \mathbb{N}$. Each case is detailed in the following table.
+# Two regularization strategies are compared: through Hill functions, and through exponential functions, both depending on a parameter $k \in \mathbf{N}$. Each case is detailed in the following table.
 
 # | Function | Hill | Exponential |
 # | :-------------: | :-------------: | :-------------: |
@@ -68,56 +68,36 @@ plot(u, [y1, y2, y3]; label=["|u-1|" "Hill" "Exponential"], xlabel="u")
 #md # ```@setup main
 #md # using Pkg
 #md # using InteractiveUtils
-#md # using Markdown
-#md 
-#md # # Download links for the benchmark environment
-#md # function _downloads_toml(DIR)
-#md #     link_manifest = joinpath("assets", DIR, "Manifest.toml")
-#md #     link_project = joinpath("assets", DIR, "Project.toml")
-#md #     return Markdown.parse("""
-#md #     You can download the exact environment used to build this documentation:
-#md #     - 📦 [Project.toml]($link_project) - Package dependencies
-#md #     - 📋 [Manifest.toml]($link_manifest) - Complete dependency tree with versions
-#md #     """)
-#md # end
 #md # ```
-#md 
+#md
 #md # ```@example main
-#md # _downloads_toml(".") # hide
+#md # using Markdown # hide
+#md # Markdown.parse(join([ # hide
+#md #     "| Download | Contents |", # hide
+#md #     "| :--- | :--- |", # hide
+#md #     "| [`Project.toml`](assets/Project.toml) | the packages this documentation depends on directly |", # hide
+#md #     "| [`Manifest.toml`](assets/Manifest.toml) | the exact version of every package in the resolved dependency tree |", # hide
+#md # ], "\n")) # hide
 #md # ```
-#md 
-#md # ```@raw html
-#md # <details style="margin-bottom: 0.5em; margin-top: 1em;"><summary>ℹ️ Version info</summary>
-#md # ```
-#md 
+#md
+#md # ::: details Environment used to build this documentation
+#md
+#md # **Julia version and operating system**
+#md
 #md # ```@example main
 #md # versioninfo() # hide
 #md # ```
-#md 
-#md # ```@raw html
-#md # </details>
-#md # ```
-#md 
-#md # ```@raw html
-#md # <details style="margin-bottom: 0.5em;"><summary>📦 Package status</summary>
-#md # ```
-#md 
+#md
+#md # **Direct dependencies**
+#md
 #md # ```@example main
 #md # Pkg.status() # hide
 #md # ```
-#md 
-#md # ```@raw html
-#md # </details>
-#md # ```
-#md 
-#md # ```@raw html
-#md # <details style="margin-bottom: 0.5em;"><summary>📚 Complete manifest</summary>
-#md # ```
-#md 
+#md
+#md # **Full dependency tree**
+#md
 #md # ```@example main
 #md # Pkg.status(; mode = PKGMODE_MANIFEST) # hide
 #md # ```
-#md 
-#md # ```@raw html
-#md # </details>
-#md # ```
+#md
+#md # :::
